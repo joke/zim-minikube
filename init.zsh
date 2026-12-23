@@ -1,7 +1,6 @@
-((${+commands[minikube]} || ${+commands[asdf]} && ${+functions[_direnv_hook]})) && () {
+((${+commands[minikube]})) && () {
 
-  local command=${commands[minikube]:-"$(${commands[asdf]} which minikube 2>/dev/null)"}
-  [[ -z $command ]] && return 1
+  local command=${commands[minikube]}
 
   local compfile=$1/functions/_minikube
   if [[ ! -e $compfile || $compfile -ot $command ]]; then
